@@ -22,7 +22,7 @@
     "esbuild-loader": "^4.3.0",
     "i18n-unused": "^0.16.0",
     "shakapacker": "^8.3.0",
-    "webpack-dev-server": "^4.13.1"
+    "webpack-dev-server": "^6.2.1"
   },
   "engines": {
     "node": "22.14.0",
