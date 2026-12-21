@@ -78,8 +78,8 @@ RUN mv config/credentials config/credentials.bak 2>/dev/null || true
 
 RUN RAILS_ENV=production \
     SECRET_KEY_BASE=WHATEVER \
-    DOCKER=1 \
-    bundle exec rake shakapacker:clobber shakapacker:compile
+    DB_ADAPTER=nulldb \
+    bundle exec rake assets:precompile
 
 
 RUN SECRET_KEY_BASE=dummy \
@@ -99,6 +99,13 @@ ENV TZ=Europe/Madrid
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 ENV RAILS_SERVE_STATIC_FILES=true
 ENV RAILS_ENV=production
+
+ENV HOME=/var/www
+ENV APP_HOME=$HOME/decidim-ddgi
+
+# Create app dir
+RUN mkdir -p $APP_HOME
+RUN mkdir -p $APP_HOME/tmp
 
 # Define volumes
 VOLUME $APP_HOME/storage
@@ -127,7 +134,6 @@ EXPOSE 3000
 WORKDIR $APP_HOME
 RUN chown -R www-data:www-data $HOME
 RUN chown -R www-data:www-data $APP_HOME
-RUN chown -R www-data:www-data $HOME/.npm
 
 COPY --from=builder --chown=www-data:www-data /usr/local/bundle/ /usr/local/bundle/
 COPY --from=builder --chown=www-data:www-data $APP_HOME $APP_HOME
